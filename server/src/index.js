@@ -1,9 +1,19 @@
+import dotenv from "dotenv";
+dotenv.config();
+
 import express from "express";
 import connectDb from "./config/db.js";
 import indexRoute from "./routes/index.route.js";
-const app = express();
+import userRoute from "./routes/user.route.js";
 
-app.use(express.json);
+const app = express();
+const PORT = process.env.PORT;
 
 connectDb();
+app.use(express.json());
 app.use(indexRoute);
+app.use(userRoute);
+
+app.listen(PORT, () => {
+    console.log("Servidor rodando na porta", PORT);
+});
