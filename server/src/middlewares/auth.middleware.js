@@ -3,26 +3,31 @@ import { verifyToken } from "../config/jwt.js";
 
 export const authMiddleware = async (req, res, next) => {
     try {
-        const autHeader = req.headers.authorization;
+        const authHeader = req.headers.authorization;
+        console.log(authHeader)
 
         // token não fornecido
-        if(!autHeader) {
+        if(!authHeader) {
             return res.status(401).json({message: "Token não fornecido"});
         }
 
-        const token = autHeader;
-        console.log("token: ", token);  
+        const token = authHeader;
+        
+        console.log("token:", token);
 
-        const decoded = verifyToken(token);
+        // if(scheme !== "Bearer" || !token) {
+        //     return res.status(401).json({message: "Formato do token inválido. Use: Bearer <token>"});
+        // }
+
+        const decoded = verifyToken(token); // verifica o token
 
         const user = await userModel.findById(decoded.id);
 
-        console.log(user);
         if(!user) {
             return res.status(404).json({message: "Usuário não encontrado!"});
         };
 
-        req.user = user;
+        req.user = user; // agora qualquer rota pode acessar req.user
 
         next();
     } catch (err) {

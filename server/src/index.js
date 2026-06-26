@@ -9,10 +9,11 @@ import userRoute from "./routes/user.route.js";
 const app = express();
 const PORT = process.env.PORT;
 
-connectDb();
 app.use(express.json());
 app.use(indexRoute);
 app.use(userRoute);
+
+await connectDb();
 
 app.listen(PORT, () => {
     console.log("Servidor rodando na porta", PORT);

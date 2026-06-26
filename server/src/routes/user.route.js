@@ -8,10 +8,11 @@ router.post("/register", register);
 router.post("/login", login);
 
 router.route("/profile")
-    .get(authMiddleware, getProfile)
-    .put(authMiddleware, putProfile)
-    .delete(authMiddleware, deleteProfile);
+    .all(authMiddleware)
+    .get(getProfile)
+    .put(putProfile)
+    .delete(deleteProfile);
     
-router.get("/admin",allProfile);
+router.get("/admin", authMiddleware, allProfile);
 
 export default router;
